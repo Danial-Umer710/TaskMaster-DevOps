@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TaskMaster DevOps Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .card { background-color: #1e293b; border: 1px solid #334155; color: white; border-radius: 12px; }
+        .status-online { color: #10b981; font-weight: bold; }
+        .btn-devops { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); border: none; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <header class="pb-3 mb-4 border-bottom">
+            <span class="fs-4">🚀 TaskMaster <span class="text-primary">CI/CD Edition</span></span>
+        </header>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card p-4 shadow">
+                    <h3>Pipeline Status</h3>
+                    <p>Last Build: <span class="status-online">SUCCESS</span></p>
+                    <button class="btn btn-devops w-100" onclick="alert('Connecting to Jenkins...')">Trigger Manual Build</button>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="card p-4 shadow">
+                    <h3>Active Tasks</h3>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item bg-transparent text-white border-secondary">✅ Setup AWS EC2 Infrastructure</li>
+                        <li class="list-group-item bg-transparent text-white border-secondary">✅ Install Docker & Jenkins</li>
+                        <li class="list-group-item bg-transparent text-white border-secondary">⏳ Connect GitHub Webhook</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

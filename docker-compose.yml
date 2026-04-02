@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  # The UI (Frontend)
+  frontend:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+
+  # The Brain (Backend)
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+
+  # The Memory (Database)
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: taskpassword
+      MYSQL_DATABASE: taskdb
+    ports:
+      - "3306:3306"
