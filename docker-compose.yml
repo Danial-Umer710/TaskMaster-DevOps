@@ -7,7 +7,7 @@ services:
     ports:
       - "80:80"
     volumes:
-      - /var/jenkins_home/workspace/TaskMaster-Pipeline/frontend:/usr/share/nginx/html
+      - ./frontend:/usr/share/nginx/html
 
   # The Brain (Backend)
   backend:
