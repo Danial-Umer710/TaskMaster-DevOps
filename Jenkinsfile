@@ -20,7 +20,7 @@ pipeline {
         stage('Health Check') {
             steps {
                 echo 'Checking if the UI is alive...'
-                sh 'sleep 15 && curl -f http://taskmaster-pipeline-frontend-1:80 || exit 1'
+                sh 'curl -f http://localhost:80'
             }
         }
     }
