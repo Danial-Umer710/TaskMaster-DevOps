@@ -72,7 +72,7 @@ Open `http://localhost` in your browser.
 ---
 
 ##The CI/CD Pipeline
-![Pipeline](Jenkins Project CI_CD Diagram.png)
+![Pipeline](Pipeline.png)
 
 ## What I learned
 
