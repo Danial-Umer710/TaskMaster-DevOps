@@ -71,7 +71,9 @@ Open `http://localhost` in your browser.
 
 ---
 
-##The CI/CD Pipeline
+## The CI/CD Pipeline
+
+
 ![Pipeline](Pipeline.svg)
 
 ## What I learned
