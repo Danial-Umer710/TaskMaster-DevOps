@@ -3,7 +3,7 @@ version: '3.8'
 services:
   # The UI (Frontend)
   frontend:
-    image: nginx:alpine
+    build: ./frontend  
     ports:
       - "80:80"
  
