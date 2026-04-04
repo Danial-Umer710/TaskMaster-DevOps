@@ -20,7 +20,7 @@ pipeline {
         stage('Health Check') {
             steps {
                 echo 'Checking if the UI is alive...'
-                sh 'curl -f http://localhost:80'
+                sh 'docker exec taskmaster-pipeline-frontend-1 curl -f http://localhost:80'
             }
         }
     }
