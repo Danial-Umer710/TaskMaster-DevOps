@@ -4,35 +4,182 @@
     <meta charset="UTF-8">
     <title>TaskMaster DevOps Dashboard</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
     <style>
-        body { background-color: #0f172a; color: #f8fafc; font-family: 'Inter', sans-serif; }
-        .card { background-color: #1e293b; border: 1px solid #334155; color: white; border-radius: 12px; }
-        .status-online { color: #10b981; font-weight: bold; }
-        .btn-devops { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); border: none; color: white; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); color: #f8fafc; font-family: 'Inter', sans-serif; min-height: 100vh; }
+        .navbar { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.1); padding: 1rem 2rem; }
+        .badge-live { background: #10b981; color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .stat-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 1.5rem; transition: transform 0.2s; }
+        .stat-card:hover { transform: translateY(-4px); }
+        .stat-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1rem; }
+        .icon-blue { background: rgba(59,130,246,0.2); color: #3b82f6; }
+        .icon-green { background: rgba(16,185,129,0.2); color: #10b981; }
+        .icon-purple { background: rgba(139,92,246,0.2); color: #8b5cf6; }
+        .icon-orange { background: rgba(249,115,22,0.2); color: #f97316; }
+        .main-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 1.5rem; }
+        .task-item { display: flex; align-items: center; gap: 12px; padding: 0.85rem 1rem; border-radius: 10px; margin-bottom: 0.5rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); }
+        .task-done { border-left: 3px solid #10b981; }
+        .task-pending { border-left: 3px solid #f59e0b; }
+        .task-running { border-left: 3px solid #3b82f6; }
+        .pipeline-step { display: flex; align-items: center; gap: 10px; padding: 0.75rem 1rem; border-radius: 10px; margin-bottom: 0.4rem; background: rgba(255,255,255,0.03); }
+        .step-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .dot-green { background: #10b981; box-shadow: 0 0 6px #10b981; }
+        .dot-blue { background: #3b82f6; box-shadow: 0 0 6px #3b82f6; }
+        .dot-gray { background: #64748b; }
+        .btn-trigger { background: linear-gradient(135deg, #3b82f6, #8b5cf6); border: none; color: white; padding: 0.6rem 1.4rem; border-radius: 10px; font-weight: 600; transition: opacity 0.2s; }
+        .btn-trigger:hover { opacity: 0.85; color: white; }
+        .progress-bar-custom { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.1); overflow: hidden; margin-top: 0.5rem; }
+        .progress-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #3b82f6, #8b5cf6); }
     </style>
 </head>
 <body>
-    <div class="container py-5">
-        <header class="pb-3 mb-4 border-bottom">
-            <span class="fs-4">🚀 TaskMaster <span class="text-primary">CI/CD Edition</span></span>
-        </header>
+    <!-- Navbar -->
+    <nav class="navbar d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-3">
+            <span class="fs-5 fw-bold">🚀 TaskMaster <span style="color:#3b82f6">DevOps</span></span>
+            <span class="badge-live">● LIVE</span>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <span style="color:#94a3b8; font-size:0.85rem;"><i class="bi bi-git"></i> main branch</span>
+            <span style="color:#94a3b8; font-size:0.85rem;"><i class="bi bi-clock"></i> Last deploy: just now</span>
+        </div>
+    </nav>
 
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="card p-4 shadow">
-                    <h3>Pipeline Status</h3>
-                    <p>Last Build: <span class="status-online">SUCCESS</span></p>
-                    <button class="btn btn-devops w-100" onclick="alert('Connecting to Jenkins...')">Trigger Manual Build</button>
+    <div class="container-fluid px-4 py-4">
+
+        <!-- Stats Row -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon icon-green"><i class="bi bi-check-circle-fill"></i></div>
+                    <div style="font-size:1.8rem; font-weight:700;">12</div>
+                    <div style="color:#94a3b8; font-size:0.85rem;">Successful Builds</div>
+                    <div class="progress-bar-custom"><div class="progress-fill" style="width:80%"></div></div>
                 </div>
             </div>
-            <div class="col-md-8">
-                <div class="card p-4 shadow">
-                    <h3>Active Tasks</h3>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item bg-transparent text-white border-secondary">✅ Setup AWS EC2 Infrastructure</li>
-                        <li class="list-group-item bg-transparent text-white border-secondary">✅ Install Docker & Jenkins</li>
-                        <li class="list-group-item bg-transparent text-white border-secondary">⏳ Connect GitHub Webhook</li>
-                    </ul>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon icon-blue"><i class="bi bi-arrow-repeat"></i></div>
+                    <div style="font-size:1.8rem; font-weight:700;">3</div>
+                    <div style="color:#94a3b8; font-size:0.85rem;">Active Pipelines</div>
+                    <div class="progress-bar-custom"><div class="progress-fill" style="width:50%"></div></div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon icon-purple"><i class="bi bi-box-seam"></i></div>
+                    <div style="font-size:1.8rem; font-weight:700;">3</div>
+                    <div style="color:#94a3b8; font-size:0.85rem;">Containers Running</div>
+                    <div class="progress-bar-custom"><div class="progress-fill" style="width:100%"></div></div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon icon-orange"><i class="bi bi-lightning-fill"></i></div>
+                    <div style="font-size:1.8rem; font-weight:700;">1.2s</div>
+                    <div style="color:#94a3b8; font-size:0.85rem;">Avg Deploy Time</div>
+                    <div class="progress-bar-custom"><div class="progress-fill" style="width:60%"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Row -->
+        <div class="row g-3">
+
+            <!-- Pipeline Status -->
+            <div class="col-md-4">
+                <div class="main-card h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold mb-0"><i class="bi bi-diagram-3 me-2" style="color:#3b82f6"></i>Pipeline</h5>
+                        <span style="background:#10b981; color:white; padding:2px 10px; border-radius:20px; font-size:0.75rem;">SUCCESS</span>
+                    </div>
+                    <div class="pipeline-step">
+                        <div class="step-dot dot-green"></div>
+                        <div><div style="font-size:0.9rem;">Checkout SCM</div><div style="color:#64748b; font-size:0.75rem;">Pulled from GitHub</div></div>
+                    </div>
+                    <div class="pipeline-step">
+                        <div class="step-dot dot-green"></div>
+                        <div><div style="font-size:0.9rem;">Cleanup</div><div style="color:#64748b; font-size:0.75rem;">Old containers removed</div></div>
+                    </div>
+                    <div class="pipeline-step">
+                        <div class="step-dot dot-green"></div>
+                        <div><div style="font-size:0.9rem;">Build & Deploy</div><div style="color:#64748b; font-size:0.75rem;">Images built & started</div></div>
+                    </div>
+                    <div class="pipeline-step">
+                        <div class="step-dot dot-green"></div>
+                        <div><div style="font-size:0.9rem;">Health Check</div><div style="color:#64748b; font-size:0.75rem;">All services healthy</div></div>
+                    </div>
+                    <button class="btn btn-trigger w-100 mt-3" onclick="alert('Go to Jenkins: http://your-ip:8080')">
+                        <i class="bi bi-play-fill me-1"></i> Trigger Build
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Tasks -->
+            <div class="col-md-4">
+                <div class="main-card h-100">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-list-check me-2" style="color:#8b5cf6"></i>DevOps Tasks</h5>
+                    <div class="task-item task-done">
+                        <i class="bi bi-check-circle-fill" style="color:#10b981"></i>
+                        <div><div style="font-size:0.9rem;">Setup AWS EC2</div><div style="color:#64748b; font-size:0.75rem;">Instance running</div></div>
+                    </div>
+                    <div class="task-item task-done">
+                        <i class="bi bi-check-circle-fill" style="color:#10b981"></i>
+                        <div><div style="font-size:0.9rem;">Install Docker & Jenkins</div><div style="color:#64748b; font-size:0.75rem;">All tools ready</div></div>
+                    </div>
+                    <div class="task-item task-done">
+                        <i class="bi bi-check-circle-fill" style="color:#10b981"></i>
+                        <div><div style="font-size:0.9rem;">CI/CD Pipeline Live</div><div style="color:#64748b; font-size:0.75rem;">Fully automated</div></div>
+                    </div>
+                    <div class="task-item task-pending">
+                        <i class="bi bi-hourglass-split" style="color:#f59e0b"></i>
+                        <div><div style="font-size:0.9rem;">Connect GitHub Webhook</div><div style="color:#64748b; font-size:0.75rem;">Auto-trigger on push</div></div>
+                    </div>
+                    <div class="task-item task-pending">
+                        <i class="bi bi-hourglass-split" style="color:#f59e0b"></i>
+                        <div><div style="font-size:0.9rem;">Add Email Notifications</div><div style="color:#64748b; font-size:0.75rem;">Alert on failure</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Status -->
+            <div class="col-md-4">
+                <div class="main-card h-100">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-hdd-stack me-2" style="color:#f97316"></i>Services</h5>
+                    <div class="task-item task-done">
+                        <i class="bi bi-globe" style="color:#3b82f6; font-size:1.2rem;"></i>
+                        <div class="flex-grow-1">
+                            <div style="font-size:0.9rem;">Frontend (Nginx)</div>
+                            <div style="color:#64748b; font-size:0.75rem;">Port 80</div>
+                        </div>
+                        <span style="background:rgba(16,185,129,0.2); color:#10b981; padding:2px 8px; border-radius:6px; font-size:0.75rem;">UP</span>
+                    </div>
+                    <div class="task-item task-done">
+                        <i class="bi bi-cpu" style="color:#8b5cf6; font-size:1.2rem;"></i>
+                        <div class="flex-grow-1">
+                            <div style="font-size:0.9rem;">Backend (Flask)</div>
+                            <div style="color:#64748b; font-size:0.75rem;">Port 5000</div>
+                        </div>
+                        <span style="background:rgba(16,185,129,0.2); color:#10b981; padding:2px 8px; border-radius:6px; font-size:0.75rem;">UP</span>
+                    </div>
+                    <div class="task-item task-done">
+                        <i class="bi bi-database" style="color:#f97316; font-size:1.2rem;"></i>
+                        <div class="flex-grow-1">
+                            <div style="font-size:0.9rem;">Database (MySQL)</div>
+                            <div style="color:#64748b; font-size:0.75rem;">Port 3306</div>
+                        </div>
+                        <span style="background:rgba(16,185,129,0.2); color:#10b981; padding:2px 8px; border-radius:6px; font-size:0.75rem;">UP</span>
+                    </div>
+                    <div class="task-item" style="border-left: 3px solid #3b82f6; margin-top:0.5rem;">
+                        <i class="bi bi-jenkins" style="color:#f59e0b; font-size:1.2rem;"></i>
+                        <div class="flex-grow-1">
+                            <div style="font-size:0.9rem;">Jenkins CI</div>
+                            <div style="color:#64748b; font-size:0.75rem;">Port 8080</div>
+                        </div>
+                        <span style="background:rgba(59,130,246,0.2); color:#3b82f6; padding:2px 8px; border-radius:6px; font-size:0.75rem;">CI</span>
+                    </div>
                 </div>
             </div>
         </div>
