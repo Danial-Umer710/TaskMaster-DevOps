@@ -31,6 +31,8 @@ No manual steps needed.
 
 ---
 
+## Project Structure
+
 ```
 TaskMaster-DevOps/
 ├── backend/
